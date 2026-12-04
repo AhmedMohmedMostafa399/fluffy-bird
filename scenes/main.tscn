@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dc0ts7dejbxq5"]
+
+[ext_resource type="Texture2D" uid="uid://brwogmm6vjcdw" path="res://assets/bg.png" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://b85a7mpg6pfbm" path="res://scenes/bird.tscn" id="2_sugp2"]
+[ext_resource type="Script" uid="uid://bidfufntmxqwl" path="res://scenes/main.gd" id="3_jyhfs"]
+
+[node name="Main" type="Node2D" unique_id=2138153406]
+script = ExtResource("3_jyhfs")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=507652992]
+texture = ExtResource("1_o5qli")
+offset = Vector2(432, 384)
+
+[node name="Bird" parent="." unique_id=972832455 instance=ExtResource("2_sugp2")]
+position = Vector2(161, 338)
