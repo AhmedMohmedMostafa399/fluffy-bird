@@ -12,7 +12,17 @@ const PIPE_RANGE : int = 200
 var score 
 @export var pipe_scene : PackedScene
 
+func check_top():
+	if $Bird.position.y < 0:
+		$Bird.falling = true
+		stop_game()
 
+func stop_game():
+	$PipeTimer.stop()
+	$Bird.fly = false
+	game_running = false
+	game_over = true
+ 
 func _ready():
 	screen_size = get_window().size
 	ground_height = $Ground.get_node("Sprite2D").texture.get_height()
@@ -37,7 +47,7 @@ func _input(event):
 				else:
 					if $Bird.fly:
 						$Bird.flap()
-					
+
 
 func start_game():
 	game_running = true
@@ -55,11 +65,12 @@ func _process(delta):
 		
 		for pipe in pipes:
 			pipe.position.x -= SCROLL_SPEED
+			check_top()
 
 func generate_pipe():
 	var pipe = pipe_scene.instantiate()
 	pipe.position.x = screen_size.x + PIPE_DELAY
-	pipe.position.y = (screen_size.y - ground_height)/2 + randi_range(PIPE_RANGE,PIPE_RANGE)
+	pipe.position.y = (screen_size.y - ground_height)/2 + randi_range(-PIPE_RANGE,PIPE_RANGE)
 	pipe.hit.connect(bird_hit)
 	add_child(pipe)
 	pipes.append(pipe)
@@ -68,4 +79,10 @@ func _on_pipe_timer_timeout() -> void:
 	generate_pipe()
 	
 func bird_hit():
-	pass
+	$Bird.falling = true
+	stop_game()
+
+
+func _on_ground_hit() -> void:
+	$Bird.falling = false
+	stop_game()
