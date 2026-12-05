@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cglnnfdymxj1t"]
+
+[ext_resource type="Texture2D" uid="uid://c8f1r7i4mxp10" path="res://assets/restart.png" id="1_knsrb"]
+[ext_resource type="Script" uid="uid://bulxw0isoyel7" path="res://scenes/game_over_layer.gd" id="1_xp5yh"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_trj7f"]
+
+[node name="GameOverLayer" type="CanvasLayer" unique_id=821606170]
+script = ExtResource("1_xp5yh")
+
+[node name="Retry" type="Button" parent="." unique_id=215446635]
+offset_left = 342.0
+offset_top = 350.0
+offset_right = 502.0
+offset_bottom = 413.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_trj7f")
+text = "Try again"
+
+[node name="Restart" type="Sprite2D" parent="Retry" unique_id=891362503]
+position = Vector2(80.000015, 31.50002)
+scale = Vector2(1.3333336, 1.452382)
+texture = ExtResource("1_knsrb")
+
+[connection signal="pressed" from="Retry" to="." method="_on_retry_pressed"]

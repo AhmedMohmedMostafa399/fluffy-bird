@@ -22,6 +22,7 @@ func stop_game():
 	$Bird.fly = false
 	game_running = false
 	game_over = true
+	$GameOverLayer.show()
  
 func _ready():
 	screen_size = get_window().size
@@ -34,8 +35,12 @@ func new_game():
 	score = 0 
 	scroll = 0
 	$Bird.reset()
+	for pipe in pipes:
+		pipe.queue_free()
 	pipes.clear()
 	generate_pipe()
+	$Score.text = "Score : " + str(score)
+	$GameOverLayer.hide()
 	
 
 func _input(event):
@@ -74,7 +79,13 @@ func generate_pipe():
 	pipe.hit.connect(bird_hit)
 	add_child(pipe)
 	pipes.append(pipe)
-	
+	pipe.scored.connect(scored)
+
+func scored():
+	score += 1
+	$Score.text = "Score : " + str(score)
+
+
 func _on_pipe_timer_timeout() -> void:
 	generate_pipe()
 	
@@ -86,3 +97,7 @@ func bird_hit():
 func _on_ground_hit() -> void:
 	$Bird.falling = false
 	stop_game()
+
+
+func _on_game_over_layer_restart() -> void:
+	new_game()
