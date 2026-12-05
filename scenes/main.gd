@@ -18,6 +18,7 @@ func check_top():
 		stop_game()
 
 func stop_game():
+	$LoseSound.play()
 	$PipeTimer.stop()
 	$Bird.fly = false
 	game_running = false
@@ -52,7 +53,7 @@ func _input(event):
 				else:
 					if $Bird.fly:
 						$Bird.flap()
-
+						$JumpSound.play()
 
 func start_game():
 	game_running = true

@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://cglnnfdymxj1t"]
 
-[ext_resource type="Texture2D" uid="uid://c8f1r7i4mxp10" path="res://assets/restart.png" id="1_knsrb"]
 [ext_resource type="Script" uid="uid://bulxw0isoyel7" path="res://scenes/game_over_layer.gd" id="1_xp5yh"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_trj7f"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_knsrb"]
+load_path = "res://.godot/imported/restart.png-e3341f5ab3201ffaa3fc76965a1ab56e.ctex"
 
 [node name="GameOverLayer" type="CanvasLayer" unique_id=821606170]
 script = ExtResource("1_xp5yh")
@@ -17,8 +19,9 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_trj7f")
 text = "Try again"
 
 [node name="Restart" type="Sprite2D" parent="Retry" unique_id=891362503]
+z_index = 3
 position = Vector2(80.000015, 31.50002)
 scale = Vector2(1.3333336, 1.452382)
-texture = ExtResource("1_knsrb")
+texture = SubResource("CompressedTexture2D_knsrb")
 
 [connection signal="pressed" from="Retry" to="." method="_on_retry_pressed"]
